@@ -1,0 +1,3 @@
+project url: https://qvbgixyxfvuonjjofrmz.supabase.co
+publishable key: sb_publishable_DO503z2k-cp6RqQiutIhTQ_f8ECJq2L
+pass: ifhi6b1UgizrhL6C
