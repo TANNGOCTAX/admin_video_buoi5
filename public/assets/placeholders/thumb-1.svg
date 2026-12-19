@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
-  <rect width="640" height="360" fill="#EFF6FF"/>
-  <circle cx="320" cy="166" r="42" fill="#2563EB" fill-opacity="0.14"/>
-  <polygon points="308,146 344,166 308,186" fill="#2563EB"/>
-  <text x="320" y="242" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#2563EB">Demo Video #1</text>
-</svg>
