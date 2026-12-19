@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Video Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header"><div><h1 class="page-title">Profile</h1><p class="page-subtitle">View your account details and update your personal information.</p></div></div>
+        <div id="profile-alert" class="alert" role="alert"></div>
+        <div class="form-layout">
+          <section class="card">
+            <div class="card-header"><h2 class="card-title">Personal Information</h2></div>
+            <div class="card-body">
+              <form id="profile-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-group"><label for="prof-username" class="form-label">Username</label><input type="text" id="prof-username" class="form-control" disabled></div>
+                  <div class="form-group"><label for="prof-email" class="form-label">Email</label><input type="email" id="prof-email" class="form-control" disabled></div>
+                </div>
+                <div class="form-group">
+                  <label for="prof-full-name" class="form-label">Full Name <span class="required">*</span></label>
+                  <input type="text" id="prof-full-name" name="full_name" class="form-control" maxlength="100" required>
+                  <div class="form-error" data-error-for="full_name"></div>
+                </div>
+                <hr style="border:0;border-top:1px solid var(--border);margin:22px 0;">
+                <h3 class="card-title" style="margin-bottom:4px;">Change Password</h3>
+                <p class="form-hint" style="margin-top:0;margin-bottom:14px;">Leave these fields blank if you do not want to change your password.</p>
+                <div class="form-group"><label for="currentPassword" class="form-label">Current Password</label><input type="password" id="currentPassword" name="currentPassword" class="form-control" autocomplete="current-password"><div class="form-error" data-error-for="currentPassword"></div></div>
+                <div class="form-grid">
+                  <div class="form-group"><label for="newPassword" class="form-label">New Password</label><input type="password" id="newPassword" name="newPassword" class="form-control" autocomplete="new-password" placeholder="At least 8 characters"><div class="form-error" data-error-for="newPassword"></div></div>
+                  <div class="form-group"><label for="confirmPassword" class="form-label">Confirm New Password</label><input type="password" id="confirmPassword" name="confirmPassword" class="form-control" autocomplete="new-password"><div class="form-error" data-error-for="confirmPassword"></div></div>
+                </div>
+                <div class="form-actions"><button type="submit" id="save-profile-btn" class="btn btn-primary">Save Changes</button></div>
+              </form>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-header"><h2 class="card-title">Account Summary</h2></div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div><div class="detail-meta-label">Role</div><div style="margin-top:4px;" id="prof-role"></div></div>
+                <div><div class="detail-meta-label">Account Status</div><div style="margin-top:4px;" id="prof-status"></div></div>
+                <div><div class="detail-meta-label">Member Since</div><div class="detail-meta-value" id="prof-created">—</div></div>
+                <div><div class="detail-meta-label">Last Updated</div><div class="detail-meta-value" id="prof-updated">—</div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

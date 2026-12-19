@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Video Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-container">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </span>
+        <span>Video Admin</span>
+      </div>
+      <section class="auth-card" aria-labelledby="login-heading">
+        <h1 class="auth-title" id="login-heading">Sign in</h1>
+        <p class="auth-subtitle">Enter your account credentials to continue.</p>
+        <div id="auth-alert" class="alert" role="alert"></div>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="identifier" class="form-label">Username or Email</label>
+            <input type="text" id="identifier" name="identifier" class="form-control" autocomplete="username" placeholder="Enter username or email" required>
+            <div class="form-error" data-error-for="identifier"></div>
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required>
+            <div class="form-error" data-error-for="password"></div>
+          </div>
+          <div class="auth-row">
+            <label class="checkbox-label"><input type="checkbox" name="rememberMe"><span>Remember me</span></label>
+            <a href="/forgot-password">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        <p class="auth-footer">Don’t have an account? <a href="/register">Create account</a></p>
+      </section>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

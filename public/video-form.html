@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Form — Video Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="form-page-title">Add Video</h1>
+            <p class="page-subtitle" id="form-page-subtitle">Upload a new video or register video metadata.</p>
+          </div>
+          <a href="/videos" class="btn btn-secondary">Back to Videos</a>
+        </div>
+        <div id="form-alert" class="alert alert-error" role="alert"></div>
+        <form id="video-form" novalidate>
+          <div class="form-layout">
+            <section class="card">
+              <div class="card-header"><h2 class="card-title">Video Information</h2></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label for="title" class="form-label">Title <span class="required">*</span></label>
+                  <input type="text" id="title" name="title" class="form-control" maxlength="200" placeholder="Enter a clear video title" required>
+                  <div class="form-error" data-error-for="title"></div>
+                </div>
+                <div class="form-group">
+                  <label for="description" class="form-label">Description</label>
+                  <textarea id="description" name="description" class="form-control" maxlength="5000" placeholder="Describe what this video covers..."></textarea>
+                  <div class="form-error" data-error-for="description"></div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="category_id" class="form-label">Category</label>
+                    <select id="category_id" name="category_id" class="form-control"><option value="">Uncategorized</option></select>
+                    <div class="form-error" data-error-for="category_id"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="status" class="form-label">Status <span class="required">*</span></label>
+                    <select id="status" name="status" class="form-control">
+                      <option value="DRAFT">Draft</option>
+                      <option value="PUBLISHED">Published</option>
+                      <option value="ARCHIVED">Archived</option>
+                    </select>
+                    <div class="form-error" data-error-for="status"></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="duration_seconds" class="form-label">Duration (seconds)</label>
+                  <input type="number" id="duration_seconds" name="duration_seconds" class="form-control" min="0" step="1" placeholder="e.g. 320">
+                  <div class="form-hint">Optional. Must be a non-negative whole number.</div>
+                  <div class="form-error" data-error-for="duration_seconds"></div>
+                </div>
+                <div class="form-group">
+                  <label for="video-file" class="form-label">Video File</label>
+                  <input type="file" id="video-file" name="video" class="form-control" accept="video/mp4,video/webm,video/quicktime,video/x-matroska,video/ogg,.mp4,.webm,.mov,.mkv,.ogg,.m4v">
+                  <div class="form-hint">Accepted formats: MP4, WebM, MOV, MKV, OGG. When editing, leave empty to keep the existing video.</div>
+                  <div id="current-video-info"></div>
+                  <div class="form-error" data-error-for="video"></div>
+                </div>
+                <div class="form-actions">
+                  <a href="/videos" class="btn btn-secondary">Cancel</a>
+                  <button type="submit" id="save-video-btn" class="btn btn-primary">Save Video</button>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-header"><h2 class="card-title">Thumbnail</h2></div>
+              <div class="card-body">
+                <div class="thumb-preview-wrap" id="thumb-preview-wrap">
+                  <span id="thumb-preview-placeholder">No thumbnail selected (16:9)</span>
+                  <img id="thumb-preview-img" alt="Thumbnail preview" hidden>
+                </div>
+                <div class="form-group">
+                  <label for="thumbnail-file" class="form-label">Upload Image</label>
+                  <input type="file" id="thumbnail-file" name="thumbnail" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif">
+                  <div class="form-hint">JPG, PNG, WebP, or GIF (max 5 MB).</div>
+                  <div class="form-error" data-error-for="thumbnail"></div>
+                </div>
+                <div class="form-group">
+                  <label for="thumbnail_url" class="form-label">Or Thumbnail URL</label>
+                  <input type="url" id="thumbnail_url" name="thumbnail_url" class="form-control" placeholder="https://example.com/thumb.jpg">
+                  <div class="form-hint">Used only if no image file is uploaded.</div>
+                  <div class="form-error" data-error-for="thumbnail_url"></div>
+                </div>
+                <button type="button" id="clear-thumb-btn" class="btn btn-secondary btn-sm btn-block" hidden>Clear Thumbnail</button>
+              </div>
+            </section>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/video-form.js"></script>
+</body>
+</html>
