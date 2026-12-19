@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân Quyền — Video Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Phân Quyền</h1>
+            <p class="page-subtitle">Gán hoặc thay đổi vai trò ADMIN và USER cho các tài khoản trong hệ thống.</p>
+          </div>
+        </div>
+
+        <div id="permissions-alert" class="alert alert-error" role="alert"></div>
+
+        <!-- Role Summary Cards -->
+        <section class="kpi-grid" aria-label="Thống kê vai trò">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Tổng tài khoản</div>
+              <div class="kpi-value" id="perm-total-count">—</div>
+              <div class="kpi-meta">Tất cả tài khoản đã đăng ký</div>
+            </div>
+            <span class="kpi-icon gray" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Vai trò ADMIN</div>
+              <div class="kpi-value" id="perm-admin-count">—</div>
+              <div class="kpi-meta">Toàn quyền quản trị &amp; phân quyền</div>
+            </div>
+            <span class="kpi-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Vai trò USER</div>
+              <div class="kpi-value" id="perm-user-count">—</div>
+              <div class="kpi-meta">Xem video công khai &amp; hồ sơ cá nhân</div>
+            </div>
+            <span class="kpi-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            </span>
+          </div>
+        </section>
+
+        <!-- Role Assignment Table -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <label for="perm-search-input" class="sr-only">Tìm kiếm tài khoản</label>
+                <input type="search" id="perm-search-input" class="form-control" placeholder="Tìm theo username, tên hoặc email...">
+              </div>
+
+              <label for="perm-role-filter" class="sr-only">Lọc theo vai trò</label>
+              <select id="perm-role-filter" class="form-control filter-select">
+                <option value="">Tất cả vai trò</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="USER">USER</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tài khoản</th>
+                  <th>Email</th>
+                  <th>Vai trò hiện tại</th>
+                  <th>Trạng thái</th>
+                  <th>Phân quyền</th>
+                </tr>
+              </thead>
+              <tbody id="permissions-tbody">
+                <tr><td colspan="6" class="state-box">Đang tải danh sách tài khoản...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="permissions-pagination" class="pagination-bar"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/permissions.js"></script>
+</body>
+</html>
